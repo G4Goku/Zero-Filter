@@ -16,7 +16,7 @@
     [".terms-and-conditions__eyebrow", "rise", 80],
     [".terms-and-conditions__rule", "line", 0],
     [".terms-and-conditions__item", "rise", 45],
-    [".site-footer__brand, .site-footer__link", "rise", 35],
+    [".site-footer__brand, .site-footer__nav, .site-footer__bottom", "rise", 70],
   ];
   const revealTargets = [];
   let revealObserver;
@@ -64,8 +64,20 @@
   const activeEffects = new Set();
 
   function reveal(element) {
-    element.classList.add("is-revealed");
     revealObserver?.unobserve(element);
+    const image = element.dataset.motion === "photo" && element.querySelector("img");
+
+    // Pull focus only once the photo has arrived, so a lazy image never pops
+    // in halfway through its entrance.
+    if (image && !image.complete) {
+      const show = () => element.classList.add("is-revealed");
+      image.addEventListener("load", show, { once: true });
+      image.addEventListener("error", show, { once: true });
+      image.loading = "eager";
+      return;
+    }
+
+    element.classList.add("is-revealed");
   }
 
   function updateEffects(time) {
@@ -156,7 +168,10 @@
   // Keyboard navigation must never arrive at an invisible control or heading.
   document.addEventListener("focusin", (event) => {
     const element = event.target.closest("[data-motion]");
-    if (element) reveal(element);
+    if (element) {
+      revealObserver?.unobserve(element);
+      element.classList.add("is-revealed");
+    }
   });
   window.addEventListener("scroll", scheduleEffects, { passive: true });
   window.addEventListener("resize", scheduleEffects);
@@ -165,5 +180,12 @@
   document.fonts?.ready.then(scheduleEffects);
   motionPreference.addEventListener("change", syncMotion);
   desktopMotion.addEventListener("change", syncEffects);
-  syncMotion();
+
+  // On a reload partway down the page, hold section reveals until the logo
+  // loader starts lifting, so they play where they can be seen.
+  if (root.classList.contains("is-loading")) {
+    document.addEventListener("site-loader:leave", syncMotion, { once: true });
+  } else {
+    syncMotion();
+  }
 })();
