@@ -132,9 +132,8 @@ enquiryForm?.addEventListener("submit", async (event) => {
   }
   if (!enquiryForm.reportValidity()) return;
 
-  // AJAX submissions stay on this page; the native fallback keeps reCAPTCHA.
-  details.set("_captcha", "false");
-  details.set("_url", window.location.href);
+  // Name the sender in the subject so enquiries are easy to scan in the inbox.
+  details.set("subject", `New enquiry from ${details.get("name")} - Zero Filter Stories`);
 
   const controller = new AbortController();
   const timeout = window.setTimeout(() => controller.abort(), 20000);
