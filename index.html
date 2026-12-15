@@ -64,6 +64,28 @@
       content="Zero Filter Stories cream-colored logo on a dark brown circular background"
     />
 
+    <script>
+      // Show the logo loader only when JavaScript runs; the timeout is a
+      // failsafe so the page can never stay locked behind it.
+      document.documentElement.classList.add("is-loading");
+      window.setTimeout(function () {
+        document.documentElement.classList.remove("is-loading");
+      }, 8000);
+    </script>
+
+    <link
+      rel="preload"
+      href="./assets/utilityImages/Banner.webp"
+      as="image"
+      type="image/webp"
+      fetchpriority="high"
+    />
+    <link
+      rel="preload"
+      href="./assets/brandLogos/logo_white.webp"
+      as="image"
+      type="image/webp"
+    />
     <link
       rel="preload"
       href="/assets/fonts/Poppins-400.woff2"
@@ -201,6 +223,54 @@
     </script>
   </head>
   <body>
+    <div class="site-loader" role="status" aria-live="polite">
+      <span class="site-loader__label">Loading Zero Filter Stories</span>
+      <svg
+        class="site-loader__mark"
+        viewBox="-110 -126 860 860"
+        aria-hidden="true"
+        focusable="false"
+      >
+        <defs>
+          <!-- Thick brush strokes along each slanted line of lettering;
+               drawing them reveals the logo as if it is being written. -->
+          <mask
+            id="site-loader-ink"
+            maskUnits="userSpaceOnUse"
+            x="-110"
+            y="-126"
+            width="860"
+            height="860"
+          >
+            <g fill="none" stroke="#fff" stroke-linecap="round">
+              <path class="site-loader__ink site-loader__ink--zero" pathLength="1" stroke-width="170" d="M130 185L590 62" />
+              <path class="site-loader__ink site-loader__ink--filter" pathLength="1" stroke-width="190" d="M45 320L600 172" />
+              <path class="site-loader__ink site-loader__ink--stories" pathLength="1" stroke-width="190" d="M95 492L600 352" />
+              <path class="site-loader__ink site-loader__ink--swash" pathLength="1" stroke-width="70" d="M330 425Q440 545 560 465" />
+              <path class="site-loader__ink site-loader__ink--tail" pathLength="1" stroke-width="60" d="M428 500Q395 575 300 608" />
+            </g>
+          </mask>
+        </defs>
+        <path
+          class="site-loader__ring"
+          pathLength="1"
+          d="M320-96A400 400 0 0 1 320 704A400 400 0 0 1 320-96"
+        />
+        <path
+          class="site-loader__ring site-loader__ring--accent"
+          pathLength="1"
+          d="M-108 304A428 428 0 0 1 320-124"
+        />
+        <image
+          class="site-loader__logo"
+          href="./assets/brandLogos/logo_white.webp"
+          width="640"
+          height="608"
+          mask="url(#site-loader-ink)"
+        />
+      </svg>
+    </div>
+
     <header class="site-header">
       <a class="site-header__brand" href="#home" aria-label="Zero Filter Stories home">
         <img
@@ -249,8 +319,10 @@
           />
           <img
             class="hero__image"
-            src="./assets/utilityImages/Banner.png"
+            src="./assets/utilityImages/Banner.webp"
             alt=""
+            width="3240"
+            height="1824"
             fetchpriority="high"
           />
         </picture>
@@ -498,7 +570,10 @@
               class="featured-stories__image"
               src="./assets/utilityImages/story-9.webp"
               alt="Kerala wedding couple posing with a peacock feather – candid wedding photography in Kochi"
+              width="337"
+              height="338"
               loading="lazy"
+              data-lazy-fade
               decoding="async"
             />
           </a>
@@ -513,7 +588,10 @@
               class="featured-stories__image"
               src="./assets/utilityImages/story-6.webp"
               alt="Bride and groom celebrating their wedding day in Kerala"
+              width="539"
+              height="539"
               loading="lazy"
+              data-lazy-fade
               decoding="async"
             />
           </a>
@@ -528,7 +606,10 @@
               class="featured-stories__image"
               src="./assets/utilityImages/story-1.webp"
               alt="Close-up portrait of a smiling bride and groom by a Kochi wedding photographer"
+              width="700"
+              height="700"
               loading="lazy"
+              data-lazy-fade
               decoding="async"
             />
           </a>
@@ -543,7 +624,10 @@
               class="featured-stories__image"
               src="./assets/utilityImages/story-2.webp"
               alt="Bride and groom sharing a sunlit moment – Kerala wedding photography"
+              width="539"
+              height="539"
               loading="lazy"
+              data-lazy-fade
               decoding="async"
             />
           </a>
@@ -558,7 +642,10 @@
               class="featured-stories__image"
               src="./assets/utilityImages/story-3.webp"
               alt="Pre-wedding couple shoot beneath pink flowers in Kerala"
+              width="463"
+              height="463"
               loading="lazy"
+              data-lazy-fade
               decoding="async"
             />
           </a>
@@ -573,7 +660,10 @@
               class="featured-stories__image"
               src="./assets/utilityImages/story-5.webp"
               alt="Outdoor couple portrait from a save-the-date shoot in Ernakulam"
+              width="377"
+              height="374"
               loading="lazy"
+              data-lazy-fade
               decoding="async"
             />
           </a>
@@ -588,7 +678,10 @@
               class="featured-stories__image"
               src="./assets/utilityImages/story-7.webp"
               alt="Kerala wedding couple wearing traditional floral garlands"
+              width="398"
+              height="401"
               loading="lazy"
+              data-lazy-fade
               decoding="async"
             />
           </a>
@@ -603,7 +696,10 @@
               class="featured-stories__image"
               src="./assets/utilityImages/story-8.webp"
               alt="Couple laughing together during their wedding – candid moment in Kochi"
+              width="349"
+              height="352"
               loading="lazy"
+              data-lazy-fade
               decoding="async"
             />
           </a>
@@ -618,7 +714,10 @@
               class="featured-stories__image"
               src="./assets/utilityImages/story-4.webp"
               alt=""
+              width="1892"
+              height="1892"
               loading="lazy"
+              data-lazy-fade
               decoding="async"
             />
             <span class="featured-stories__all-label" aria-hidden="true">
@@ -864,24 +963,41 @@
     </main>
     <footer class="site-footer" aria-label="Zero Filter Stories footer">
       <div class="site-footer__inner">
-        <a class="site-footer__brand" href="#home" aria-label="Zero Filter Stories, back to top">Zero Filter Stories</a>
-        <nav class="site-footer__socials" aria-label="Connect with Zero Filter Stories">
-          <a class="site-footer__link" data-footer-channel="email" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=zerofilterstories%40gmail.com" target="_blank" rel="noopener noreferrer" aria-label="Email Zero Filter Stories in Gmail (opens in a new tab)">
-            <img src="./assets/icons/email.webp" alt="" width="108" height="108" decoding="async" />
+        <div class="site-footer__top">
+          <a class="site-footer__brand" href="#home" aria-label="Zero Filter Stories home">
+            <img class="site-footer__logo" src="./assets/brandLogos/logo_brown-192.webp" alt="" width="192" height="192" loading="lazy" decoding="async" data-lazy-fade />
+            <span class="site-footer__name">Zero Filter Stories</span>
           </a>
-          <a class="site-footer__link" data-footer-channel="youtube" href="https://www.youtube.com/@ZeroFilterStories" target="_blank" rel="noopener noreferrer" aria-label="Zero Filter Stories on YouTube (opens in a new tab)">
-            <img src="./assets/icons/youtube.webp" alt="" width="105" height="105" decoding="async" />
-          </a>
-          <a class="site-footer__link" data-footer-channel="phone" href="tel:+917034437271" aria-label="Call Zero Filter Stories at +91 70344 37271">
-            <img src="./assets/icons/phone.webp" alt="" width="108" height="108" decoding="async" />
-          </a>
-          <a class="site-footer__link" data-footer-channel="whatsapp" href="https://wa.me/917034437271" target="_blank" rel="noopener noreferrer" aria-label="Message Zero Filter Stories on WhatsApp (opens in a new tab)">
-            <img src="./assets/icons/whatsApp.webp" alt="" width="108" height="108" decoding="async" />
-          </a>
-          <a class="site-footer__link" data-footer-channel="instagram" href="https://www.instagram.com/zero.filter.stories?psln=MXJjamdzeWtwcmJ3bQ==" target="_blank" rel="noopener noreferrer" aria-label="Zero Filter Stories on Instagram (opens in a new tab)">
-            <img src="./assets/icons/instagram.webp" alt="" width="105" height="108" decoding="async" />
-          </a>
-        </nav>
+
+          <nav class="site-footer__nav" aria-label="Footer navigation">
+            <ul class="site-footer__nav-list">
+              <li><a class="site-footer__nav-link" href="#home">Home</a></li>
+              <li><a class="site-footer__nav-link" href="#who-we-are">Who are we</a></li>
+              <li><a class="site-footer__nav-link" href="#why-us">Why us</a></li>
+              <li><a class="site-footer__nav-link" href="#our-stories">Our stories</a></li>
+              <li><a class="site-footer__nav-link" href="#terms">Terms</a></li>
+              <li><a class="site-footer__nav-link" href="#contact">Contact us</a></li>
+            </ul>
+            <a class="site-footer__to-top" href="#home" aria-label="Back to top">
+              <svg viewBox="0 0 16 16" fill="none" aria-hidden="true" focusable="false">
+                <path d="M8 13V3m0 0L3.5 7.5M8 3l4.5 4.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </a>
+          </nav>
+        </div>
+
+        <div class="site-footer__bottom">
+          <p class="site-footer__copyright">
+            &copy; <span data-current-year></span> Zero Filter Stories. All rights reserved.
+          </p>
+          <nav class="site-footer__socials" aria-label="Connect with Zero Filter Stories">
+            <a class="site-footer__link" data-footer-channel="instagram" href="https://www.instagram.com/zero.filter.stories?psln=MXJjamdzeWtwcmJ3bQ==" target="_blank" rel="noopener noreferrer" aria-label="Instagram (opens in a new tab)">Instagram</a>
+            <a class="site-footer__link" data-footer-channel="youtube" href="https://www.youtube.com/@ZeroFilterStories" target="_blank" rel="noopener noreferrer" aria-label="YouTube (opens in a new tab)">YouTube</a>
+            <a class="site-footer__link" data-footer-channel="whatsapp" href="https://wa.me/917034437271" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp (opens in a new tab)">WhatsApp</a>
+            <a class="site-footer__link" data-footer-channel="phone" href="tel:+917034437271" aria-label="Call +91 70344 37271">Call</a>
+            <a class="site-footer__link" data-footer-channel="email" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=zerofilterstories%40gmail.com" target="_blank" rel="noopener noreferrer" aria-label="Email in Gmail (opens in a new tab)">Email</a>
+          </nav>
+        </div>
       </div>
     </footer>
     <div class="enquiry-toast" data-state="pending" aria-hidden="true" inert>
@@ -902,7 +1018,9 @@
       <span class="enquiry-toast__progress" aria-hidden="true"><span class="enquiry-toast__progress-fill"></span></span>
     </div>
     <p class="contact__status" role="status" aria-live="polite" aria-atomic="true"></p>
+    <script src="./loader.js" defer></script>
     <script src="./navigation.js" defer></script>
+    <script src="./lazy-media.js" defer></script>
     <script src="./terms.js" defer></script>
     <script src="./scroll-animations.js" defer></script>
     <script src="./contact.js" defer></script>
