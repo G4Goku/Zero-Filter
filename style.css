@@ -3608,7 +3608,7 @@ html.is-loading {
 
 .site-loader__ring--accent {
     stroke-width: 3;
-    stroke-opacity: 0.45;
+    stroke-opacity: 0.6;
 }
 
 /* Hold the page's own entrance animations until the loader lifts. */
@@ -3638,9 +3638,11 @@ html.is-loading {
         animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1);
     }
 
+    /* Outer ring starts at the left and travels the full circle, trailing
+       the main ring so both close together before the lettering finishes. */
     .site-loader__ring--accent {
-        --draw-duration: 1100ms;
-        --draw-delay: 500ms;
+        --draw-duration: 1600ms;
+        --draw-delay: 350ms;
     }
 
     .site-loader__ink--zero {
@@ -3755,5 +3757,145 @@ html.is-loading {
         transition:
             opacity 700ms var(--motion-ease),
             transform 600ms var(--motion-ease);
+    }
+}
+
+/* --- Custom cursor ---------------------------------------------------
+   Mouse only (cursor.js). A dot tracks the pointer; a ring trails it, grows
+   over links and becomes a "View" badge over [data-cursor="view"]. The
+   "difference" blend keeps both visible on dark and cream sections. */
+
+html.cursor-visible:not(.cursor-native):not(:has(dialog[open])) * {
+    cursor: none !important;
+}
+
+.cursor-dot,
+.cursor-ring {
+    position: fixed;
+    z-index: 2500;
+    top: 0;
+    left: 0;
+    width: 0;
+    height: 0;
+    opacity: 0;
+    pointer-events: none;
+    mix-blend-mode: difference;
+    transition: opacity 250ms ease;
+    will-change: transform;
+}
+
+.cursor-visible .cursor-dot,
+.cursor-visible .cursor-ring {
+    opacity: 1;
+}
+
+/* Text fields keep the caret; the mobile menu dialog sits in the top layer
+   above the cursor, so the native pointer takes over there too. */
+.cursor-native .cursor-dot,
+.cursor-native .cursor-ring,
+html:has(dialog[open]) .cursor-dot,
+html:has(dialog[open]) .cursor-ring {
+    opacity: 0;
+}
+
+.cursor-dot::before,
+.cursor-ring::before {
+    position: absolute;
+    border-radius: 50%;
+    content: "";
+}
+
+.cursor-dot::before {
+    top: -3px;
+    left: -3px;
+    width: 6px;
+    height: 6px;
+    background-color: var(--color-text-secondary);
+    transition: scale 300ms var(--motion-ease);
+}
+
+.cursor-ring::before {
+    top: -18px;
+    left: -18px;
+    width: 36px;
+    height: 36px;
+    border: 1px solid var(--color-text-secondary);
+    transition:
+        scale 500ms var(--motion-ease),
+        background-color 300ms ease,
+        border-color 300ms ease,
+        box-shadow 300ms ease;
+}
+
+.cursor-ring__label {
+    position: absolute;
+    top: 0;
+    left: 0;
+    color: var(--color-text-brown);
+    font-family: var(--font-body);
+    font-size: 0.68rem;
+    font-weight: 500;
+    letter-spacing: 0.16em;
+    line-height: 1;
+    white-space: nowrap;
+    text-transform: uppercase;
+    opacity: 0;
+    translate: -50% -50%;
+    scale: 0.6;
+    transition:
+        opacity 200ms ease,
+        scale 450ms var(--motion-ease);
+}
+
+/* Links and buttons: the ring opens up around the target. */
+.cursor-hover .cursor-ring::before {
+    scale: 1.55;
+}
+
+.cursor-hover .cursor-dot::before {
+    scale: 0.6;
+}
+
+/* "View" badge: a solid cream disc with the label inside. */
+.cursor-view .cursor-ring {
+    mix-blend-mode: normal;
+}
+
+.cursor-view .cursor-ring::before {
+    border-color: transparent;
+    background-color: var(--color-background-secondary);
+    box-shadow: 0 10px 28px rgb(27 17 16 / 28%);
+    scale: 2.45;
+}
+
+.cursor-view .cursor-ring__label {
+    opacity: 1;
+    scale: 1;
+    transition-delay: 80ms;
+}
+
+.cursor-view .cursor-dot::before {
+    scale: 0;
+}
+
+/* Press feedback. */
+.cursor-pressed .cursor-ring::before {
+    scale: 0.8;
+}
+
+.cursor-pressed.cursor-hover .cursor-ring::before {
+    scale: 1.3;
+}
+
+.cursor-pressed.cursor-view .cursor-ring::before {
+    scale: 2.2;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .cursor-dot::before,
+    .cursor-ring::before,
+    .cursor-ring__label {
+        transition-duration: 0.01ms;
+        transition-delay: 0ms;
     }
 }
