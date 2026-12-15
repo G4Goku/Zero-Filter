@@ -517,19 +517,6 @@ body {
         transition-delay: 0ms;
     }
 
-    .scroll-motion-ready .site-footer__brand,
-    .scroll-motion-ready .site-footer__link {
-        transition-duration: 600ms, 750ms, 750ms, 500ms, 450ms, 180ms;
-    }
-
-    .scroll-motion-ready .site-footer__brand {
-        transition:
-            opacity 600ms var(--motion-ease),
-            translate 750ms var(--motion-ease),
-            background-size 350ms ease,
-            color 200ms ease;
-    }
-
     .scroll-motion-ready [data-motion]:focus-within {
         opacity: 1;
         transition-delay: 0ms;
@@ -2111,109 +2098,237 @@ body {
     }
 }
 
+/* ------------------------------------------------------------------
+   Footer: quiet two-row close — logo + name with page links, then a
+   hairline and the legal / social line.
+   ------------------------------------------------------------------ */
 .site-footer {
-    padding-block: 1.25rem;
-    padding-bottom: max(1.25rem, env(safe-area-inset-bottom));
-    border-top: 1px solid rgb(40 25 23 / 8%);
+    padding-top: clamp(2.25rem, 4vw, 3.5rem);
+    padding-bottom: max(1.5rem, env(safe-area-inset-bottom));
     background: var(--color-background-bottom);
     color: var(--color-text-brown);
 }
 
 .site-footer__inner {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 1.5rem;
-    min-height: 3rem;
     width: 100%;
     max-width: var(--content-max);
     margin-inline: auto;
-    padding-inline: clamp(1.25rem, 2vw, 2.5rem);
+    padding-inline: clamp(1.25rem, 4vw, 4.5rem);
 }
 
+.site-footer__top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2rem;
+    padding-bottom: clamp(1.75rem, 3vw, 2.75rem);
+    border-bottom: 1px solid rgb(40 25 23 / 14%);
+}
+
+/* --- Brand ------------------------------------------------------- */
 .site-footer__brand {
-    padding-block: 0.5rem;
-    background: linear-gradient(currentColor, currentColor) left bottom / 0% 1px no-repeat;
-    color: var(--color-text-coffee);
-    font-size: clamp(0.95rem, 1.5vw, 1.25rem);
-    font-weight: 400;
-    line-height: 1.4;
-    letter-spacing: -0.035em;
+    display: inline-flex;
+    align-items: center;
+    gap: 1rem;
+    color: var(--color-text-brown);
     text-decoration: none;
-    text-transform: uppercase;
-    cursor: pointer;
-    transition: background-size 350ms ease, color 200ms ease;
 }
 
-.site-footer__brand:hover {
-    background-size: 100% 1px;
+.site-footer__logo {
+    display: block;
+    flex: none;
+    width: 4rem;
+    height: 4rem;
+    border-radius: 50%;
+    box-shadow:
+        0 0 0 1px rgb(40 25 23 / 18%),
+        0 0 0 5px var(--color-background-bottom),
+        0 0 0 6px rgb(214 183 122 / 65%);
+    transition: transform 600ms var(--motion-ease);
+}
+
+.site-footer__brand:hover .site-footer__logo {
+    transform: rotate(-8deg);
+}
+
+.site-footer__name {
+    font-family: var(--font-havens-brooke);
+    font-size: clamp(1.5rem, 2.2vw, 2rem);
+    font-weight: 400;
+    line-height: 1;
+    letter-spacing: 0.01em;
+    text-transform: uppercase;
+}
+
+.site-footer__brand:focus-visible,
+.site-footer__nav-link:focus-visible,
+.site-footer__to-top:focus-visible,
+.site-footer__link:focus-visible {
+    outline: 2px solid var(--color-text-brown);
+    outline-offset: 4px;
+}
+
+/* --- Page links -------------------------------------------------- */
+.site-footer__nav {
+    display: flex;
+    align-items: center;
+    gap: clamp(1.25rem, 2.5vw, 2.5rem);
+}
+
+.site-footer__nav-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem clamp(1.25rem, 2.2vw, 2.25rem);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.site-footer__nav-link,
+.site-footer__link {
+    display: inline-block;
+    padding-block: 0.35rem;
     color: var(--color-text-brown);
+    font-family: var(--font-poppins);
+    font-size: 0.9rem;
+    font-weight: 400;
+    text-decoration: none;
+    background: linear-gradient(currentColor, currentColor) left 90% / 0% 1px no-repeat;
+    transition:
+        background-size 400ms var(--motion-ease),
+        color 200ms ease;
+}
+
+.site-footer__nav-link:hover,
+.site-footer__link:hover {
+    background-size: 100% 1px;
+}
+
+.site-footer__to-top {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    border: 1px solid rgb(40 25 23 / 28%);
+    border-radius: 50%;
+    color: var(--color-text-brown);
+    transition:
+        background 250ms ease,
+        color 250ms ease,
+        border-color 250ms ease;
+}
+
+.site-footer__to-top svg {
+    width: 1rem;
+    height: 1rem;
+    transition: translate 400ms var(--motion-ease);
+}
+
+.site-footer__to-top:hover {
+    border-color: var(--color-text-brown);
+    background: var(--color-text-brown);
+    color: var(--color-background-bottom);
+}
+
+.site-footer__to-top:hover svg {
+    translate: 0 -2px;
+}
+
+/* --- Legal line -------------------------------------------------- */
+.site-footer__bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem 2rem;
+    padding-top: 1.25rem;
+}
+
+.site-footer__copyright {
+    color: var(--color-text-coffee);
+    font-family: var(--font-poppins);
+    font-size: 0.85rem;
 }
 
 .site-footer__socials {
     display: flex;
-    align-items: center;
-    gap: clamp(0.35rem, 0.65vw, 0.75rem);
+    flex-wrap: wrap;
+    gap: 0.25rem clamp(1rem, 2vw, 1.75rem);
 }
 
 .site-footer__link {
-    display: grid;
-    place-items: center;
-    flex: 0 0 2.75rem;
-    width: 2.75rem;
-    height: 2.75rem;
-    border-radius: 50%;
-    color: inherit;
-    text-decoration: none;
-    cursor: pointer;
-    transition:
-        transform 350ms cubic-bezier(0.22, 1, 0.36, 1),
-        box-shadow 350ms ease;
-}
-
-.site-footer__link img {
-    display: block;
-    width: 2.625rem;
-    height: 2.625rem;
-    object-fit: contain;
+    color: var(--color-text-coffee);
+    font-size: 0.85rem;
 }
 
 .site-footer__link:hover {
-    box-shadow: 0 0.45rem 0.8rem rgb(40 25 23 / 14%);
-    transform: translateY(-3px);
+    color: var(--color-text-brown);
 }
 
-.site-footer__link:active {
-    transform: translateY(-1px) scale(0.96);
-}
-
-.site-footer__brand:focus-visible,
-.site-footer__link:focus-visible {
-    outline: 2px solid var(--color-text-brown);
-    outline-offset: 5px;
-}
-
-@media (max-width: 520px) {
-    .site-footer__inner {
+/* --- Responsive -------------------------------------------------- */
+@media (max-width: 1000px) {
+    .site-footer__top {
         flex-direction: column;
-        gap: 0.75rem;
+        align-items: flex-start;
+        gap: 1.5rem;
+    }
+
+    .site-footer__nav {
+        justify-content: space-between;
+        width: 100%;
+    }
+}
+
+@media (max-width: 640px) {
+    .site-footer__top {
+        align-items: center;
         text-align: center;
     }
 
     .site-footer__brand {
-        font-size: 1rem;
-        letter-spacing: 0;
+        flex-direction: column;
+        gap: 0.85rem;
+    }
+
+    .site-footer__logo {
+        width: 3.5rem;
+        height: 3.5rem;
+    }
+
+    .site-footer__name {
+        font-size: 1.5rem;
+    }
+
+    .site-footer__nav {
+        flex-direction: column;
+        gap: 1.25rem;
+    }
+
+    .site-footer__nav-list {
+        justify-content: center;
+        gap: 0.25rem 1.25rem;
+    }
+
+    .site-footer__bottom {
+        flex-direction: column-reverse;
+        gap: 0.75rem;
+        text-align: center;
     }
 
     .site-footer__socials {
-        gap: 0.6rem;
+        justify-content: center;
+    }
+
+    .site-footer__copyright {
+        font-size: 0.78rem;
     }
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .site-footer__link:hover,
-    .site-footer__link:active {
+    .site-footer__brand:hover .site-footer__logo,
+    .site-footer__to-top:hover svg {
         transform: none;
+        translate: none;
     }
 }
 
@@ -3438,5 +3553,207 @@ body {
 
     .mobile-nav[open] {
         animation-duration: 0.01ms !important;
+    }
+}
+
+/* --- Logo loader -----------------------------------------------------
+   The lettering is revealed by brush strokes drawn through an SVG mask
+   while a fine ring draws around it, then the curtain lifts onto the hero.
+   Shown only while <html> has .is-loading (set by an inline head script). */
+
+html.is-loading {
+    overflow: hidden;
+}
+
+.site-loader {
+    display: none;
+}
+
+.is-loading .site-loader,
+.site-loader.is-leaving {
+    position: fixed;
+    z-index: 2000;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    background-color: var(--color-background);
+}
+
+.site-loader.is-leaving {
+    pointer-events: none;
+}
+
+.site-loader__label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+
+.site-loader__mark {
+    display: block;
+    width: clamp(10.5rem, 34vmin, 17rem);
+    height: auto;
+    overflow: visible;
+}
+
+.site-loader__ring {
+    fill: none;
+    stroke: var(--color-accent);
+    stroke-width: 4.5;
+    stroke-linecap: round;
+}
+
+.site-loader__ring--accent {
+    stroke-width: 3;
+    stroke-opacity: 0.45;
+}
+
+/* Hold the page's own entrance animations until the loader lifts. */
+.is-loading body > :not(.site-loader),
+.is-loading body > :not(.site-loader) * {
+    animation-play-state: paused !important;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .site-loader__mark {
+        animation: site-loader-settle 2200ms var(--motion-ease) both;
+    }
+
+    .site-loader__ring,
+    .site-loader__ink {
+        /* Dash of 1 plus a slightly longer gap so nothing (not even a round
+           cap) shows before the stroke starts drawing. */
+        stroke-dasharray: 1 1.1;
+        stroke-dashoffset: 1.05;
+        animation: site-loader-draw var(--draw-duration, 600ms)
+            cubic-bezier(0.45, 0.05, 0.3, 1) var(--draw-delay, 0ms) forwards;
+    }
+
+    .site-loader__ring {
+        --draw-duration: 1500ms;
+        --draw-delay: 100ms;
+        animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1);
+    }
+
+    .site-loader__ring--accent {
+        --draw-duration: 1100ms;
+        --draw-delay: 500ms;
+    }
+
+    .site-loader__ink--zero {
+        --draw-duration: 560ms;
+        --draw-delay: 250ms;
+    }
+
+    .site-loader__ink--filter {
+        --draw-duration: 620ms;
+        --draw-delay: 700ms;
+    }
+
+    .site-loader__ink--stories {
+        --draw-duration: 620ms;
+        --draw-delay: 1150ms;
+    }
+
+    .site-loader__ink--swash {
+        --draw-duration: 420ms;
+        --draw-delay: 1600ms;
+    }
+
+    .site-loader__ink--tail {
+        --draw-duration: 380ms;
+        --draw-delay: 1820ms;
+    }
+
+    .site-loader.is-leaving {
+        animation: site-loader-lift 950ms cubic-bezier(0.76, 0, 0.24, 1) 120ms both;
+    }
+
+    .site-loader.is-leaving .site-loader__mark {
+        animation: site-loader-mark-leave 600ms var(--motion-ease) both;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .site-loader__mark {
+        animation: site-loader-fade 300ms ease both;
+    }
+
+    .site-loader.is-leaving {
+        animation: site-loader-fade 300ms ease reverse both;
+    }
+}
+
+@keyframes site-loader-draw {
+    to {
+        stroke-dashoffset: 0;
+    }
+}
+
+@keyframes site-loader-settle {
+    from {
+        opacity: 0;
+        scale: 0.96;
+    }
+
+    12% {
+        opacity: 1;
+    }
+
+    to {
+        opacity: 1;
+        scale: 1;
+    }
+}
+
+@keyframes site-loader-mark-leave {
+    to {
+        opacity: 0;
+        translate: 0 -1.5rem;
+        scale: 0.97;
+    }
+}
+
+/* The curtain rises from the bottom edge, uncovering the hero. */
+@keyframes site-loader-lift {
+    from {
+        clip-path: inset(0 0 0 0);
+    }
+
+    to {
+        clip-path: inset(0 0 100% 0);
+    }
+}
+
+@keyframes site-loader-fade {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+/* --- Lazy media ------------------------------------------------------
+   Images marked data-lazy-fade stay transparent until decoded, then fade
+   in (lazy-media.js). Without JS the class is never added and they show. */
+
+.lazy-fade-ready img[data-lazy-fade]:not(.is-loaded) {
+    opacity: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .lazy-fade-ready img[data-lazy-fade] {
+        transition: opacity 700ms var(--motion-ease);
+    }
+
+    .lazy-fade-ready .site-footer__logo {
+        transition:
+            opacity 700ms var(--motion-ease),
+            transform 600ms var(--motion-ease);
     }
 }

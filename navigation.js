@@ -45,6 +45,11 @@ function scheduleSiteHeaderUpdate() {
   if (!headerAnimationFrame) headerAnimationFrame = requestAnimationFrame(updateSiteHeader);
 }
 
+// Footer copyright always shows the current year.
+document.querySelectorAll("[data-current-year]").forEach((element) => {
+  element.textContent = String(new Date().getFullYear());
+});
+
 syncFooterHeight();
 if (siteFooter && "ResizeObserver" in window) {
   new ResizeObserver(syncFooterHeight).observe(siteFooter);
