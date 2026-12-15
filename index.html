@@ -944,11 +944,12 @@
               <span class="contact__title-main">Something real</span>
             </h2>
 
-            <!-- Confirm FormSubmit's activation email after the first submission. -->
-            <form class="contact__form" action="https://formsubmit.co/zerofilterstories@gmail.com" data-ajax-action="https://formsubmit.co/ajax/zerofilterstories@gmail.com" method="post" aria-label="Send us an enquiry">
-              <input type="hidden" name="_subject" value="New enquiry - Zero Filter Stories" />
-              <input type="hidden" name="_template" value="table" />
-              <input type="text" name="_honey" hidden tabindex="-1" autocomplete="off" aria-hidden="true" />
+            <!-- Web3Forms: the access key is public by design; submissions go to the email it was created with. -->
+            <form class="contact__form" action="https://api.web3forms.com/submit" data-ajax-action="https://api.web3forms.com/submit" method="post" aria-label="Send us an enquiry">
+              <input type="hidden" name="access_key" value="5978a87a-f0ac-4b02-b0be-7973ce8c089a" />
+              <input type="hidden" name="subject" value="New enquiry - Zero Filter Stories" />
+              <input type="hidden" name="from_name" value="Zero Filter Stories website" />
+              <input type="checkbox" name="botcheck" hidden tabindex="-1" autocomplete="off" aria-hidden="true" />
               <div class="contact__field contact__field--name">
                 <label for="enquiry-name">Name</label>
                 <input id="enquiry-name" name="name" type="text" autocomplete="name" placeholder=" " required maxlength="100" />
